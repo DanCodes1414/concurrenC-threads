@@ -47,6 +47,7 @@ Once you have run `make`, you can starting testing the program.
 ## Resources
 * [Enums in C](https://alexanderobregon.substack.com/p/enums-and-typedef-in-c-explained)
 * [POSIX Threads Programming](https://www.linux.ime.usp.br/~daniloss/TCC/anexos/POSIX%20Threads%20Programming.pdf)
+* [Valgrind Docs](https://valgrind.org/docs/manual/manual.html)
 
 
 ## AI Usage

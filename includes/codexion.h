@@ -6,7 +6,7 @@
 /*   By: dqureshi <dqureshi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:44:54 by dqureshi          #+#    #+#             */
-/*   Updated: 2026/12/23 06:55:38 by dqureshi         ###   ########.fr       */
+/*   Updated: 2026/12/25 16:49:46 by dqureshi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CODEXION_H
 
 # include <unistd.h>
+# include <fcntl.h>
 # include <stdlib.h>
 # include <stdio.h>
 # include <limits.h>
@@ -77,8 +78,6 @@ typedef struct s_queue_time
 	t_coder		*coder;
 }	t_queue_time;
 
-// Dongle i sits between coder i - 1 (left) and coder i (right).
-// Coder i holds dongle i on its left and dongle (i + 1) % n on its right.
 struct s_dongle
 {
 	int				id;
