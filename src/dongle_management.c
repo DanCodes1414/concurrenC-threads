@@ -16,6 +16,8 @@ t_bool	coder_priority(t_coder *current, t_coder *neighbour)
 {
 	if (neighbour->queued == FALSE)
 		return (TRUE);
+	if (neighbour ->left->aquired || neighbour->right->aquired)
+		return (TRUE);
 	if (current->simulation->config->scheduler == FIFO)
 	{
 		if (current->queued_time != neighbour->queued_time)
