@@ -6,7 +6,7 @@
 /*   By: dqureshi <dqureshi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 07:59:58 by dqureshi          #+#    #+#             */
-/*   Updated: 2026/12/23 08:04:13 by dqureshi         ###   ########.fr       */
+/*   Updated: 2026/12/27 10:23:58 by dqureshi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ int	aquire_dongles(t_coder *coder, t_simulation *sim)
 	coder->left->aquired = TRUE;
 	coder->right->aquired = TRUE;
 	coder->queued = FALSE;
+	pthread_cond_broadcast(&sim->acquisition_condition);
 	pthread_mutex_unlock(&sim->acquisition_mutex);
 	return (log_message("has taken a dongle", coder->id, sim)
 		&& log_message("has taken a dongle", coder->id, sim));
@@ -101,6 +102,6 @@ void	release_dongles(t_coder *coder, t_simulation *sim)
 	coder->right->aquired = FALSE;
 	coder->left->release_time = get_time_ms();
 	coder->right->release_time = coder->left->release_time;
-	pthread_mutex_unlock(&sim->acquisition_mutex);
 	pthread_cond_broadcast(&sim->acquisition_condition);
+	pthread_mutex_unlock(&sim->acquisition_mutex);
 }
