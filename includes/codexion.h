@@ -6,7 +6,7 @@
 /*   By: dqureshi <dqureshi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:44:54 by dqureshi          #+#    #+#             */
-/*   Updated: 2026/12/25 16:49:46 by dqureshi         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:39:03 by dqureshi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,6 @@ typedef enum e_bool
 }	t_bool;
 
 typedef unsigned long long	t_ms_time;
-
-typedef struct s_queue
-{
-	int			coder_id;
-	t_ms_time	time;
-}	t_queue;
 
 typedef struct s_config
 {
@@ -71,12 +65,6 @@ typedef struct s_coder
 	t_dongle		*right;
 	t_simulation	*simulation;
 }	t_coder;
-
-typedef struct s_queue_time
-{
-	t_ms_time	time;
-	t_coder		*coder;
-}	t_queue_time;
 
 struct s_dongle
 {
